@@ -100,7 +100,7 @@ svg.th .rays{transition:transform .8s var(--spring),opacity .4s}
 /* ---------- contenu ---------- */
 .main{flex:1;min-width:0;display:flex;flex-direction:column;height:100%}
 .top{-webkit-app-region:drag;display:flex;align-items:center;gap:10px;padding:20px 28px 10px;flex-wrap:wrap}
-html:not(.web) .top{padding-right:150px}
+html:not(.web):not(.tauri) .top{padding-right:150px}
 .top h1{font-size:26px;font-weight:600;letter-spacing:-.035em;line-height:1.1}
 .top .sub{color:var(--mut);font-size:12.5px;margin-top:2px}
 .chip{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--mut);font-size:12px;white-space:nowrap}
