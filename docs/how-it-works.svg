@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" role="img" aria-labelledby="t">
+  <title id="t">The Raspberry Pi runs a small Rust server that samples metrics and stores 7 days of history. Windows, phones and browsers reach it over Tailscale HTTPS or the local network.</title>
+  <rect width="1280" height="420" rx="20" fill="#0b0f0d"/>
+  <g font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <!-- Pi -->
+    <rect x="60" y="70" width="400" height="280" rx="18" fill="#123b26" stroke="#2f7a4d" stroke-width="3"/>
+    <text x="90" y="118" font-size="30" font-weight="700" fill="#f3f1e8">Raspberry Pi</text>
+    <text x="90" y="160" font-size="21" fill="#e3b34c">pi-monitor (Rust, 3 MB RAM)</text>
+    <text x="90" y="200" font-size="19" fill="#c9d3cb">samples every 5 s</text>
+    <text x="90" y="232" font-size="19" fill="#c9d3cb">SQLite: 7 days of history</text>
+    <text x="90" y="264" font-size="19" fill="#c9d3cb">JSON API behind a token</text>
+    <text x="90" y="296" font-size="19" fill="#c9d3cb">serves the web app (PWA)</text>
+    <!-- lien -->
+    <path d="M470 210 H 700" stroke="#e3b34c" stroke-width="5" stroke-dasharray="14 10" fill="none"/>
+    <path d="M690 198 l14 12 -14 12" stroke="#e3b34c" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M480 198 l-14 12 14 12" stroke="#e3b34c" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="585" y="185" font-size="20" fill="#f3f1e8" text-anchor="middle">Tailscale HTTPS</text>
+    <text x="585" y="245" font-size="18" fill="#a9b3ab" text-anchor="middle">or local network</text>
+    <!-- clients -->
+    <rect x="720" y="60" width="500" height="150" rx="18" fill="#161c19" stroke="#3a4a40" stroke-width="2"/>
+    <text x="750" y="104" font-size="26" font-weight="700" fill="#f3f1e8">Windows app</text>
+    <text x="750" y="140" font-size="19" fill="#c9d3cb">Rust core: polling, alerts, tray (4.5 MB)</text>
+    <text x="750" y="172" font-size="19" fill="#c9d3cb">window and widgets drawn by WebView2</text>
+    <rect x="720" y="230" width="500" height="130" rx="18" fill="#161c19" stroke="#3a4a40" stroke-width="2"/>
+    <text x="750" y="274" font-size="26" font-weight="700" fill="#f3f1e8">Phone, Mac, Linux</text>
+    <text x="750" y="310" font-size="19" fill="#c9d3cb">the same interface, installed as a PWA</text>
+    <text x="750" y="340" font-size="19" fill="#c9d3cb">from the Pi's own address</text>
+  </g>
+</svg>

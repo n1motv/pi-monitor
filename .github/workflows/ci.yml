@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  server:
+    name: Server (Linux ARM64)
+    runs-on: ubuntu-24.04-arm
+    defaults:
+      run:
+        working-directory: pi-server-rs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: pi-server-rs
+      - run: cargo test --release
+      - run: cargo build --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pi-monitor-server-aarch64
+          path: pi-server-rs/target/release/pi-monitor
+
+  desktop:
+    name: Windows app
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: desktop-rs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: desktop-rs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: cargo test
+      - run: npx tauri build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pi-monitor-windows-setup
+          path: desktop-rs/target/release/bundle/nsis/*.exe

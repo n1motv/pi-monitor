@@ -8,3 +8,6 @@ app/
 *.bat
 graphify-out/
 test-electron.mjs
+release-assets/
+docs/AUDIT-SECURITE-PI.md
+docs/HANDOFF.md
