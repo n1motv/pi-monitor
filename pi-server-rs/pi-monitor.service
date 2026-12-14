@@ -1,0 +1,14 @@
+[Unit]
+Description=Pi monitor (API metriques pour le widget PC)
+After=network-online.target mnt-ssd.mount
+
+[Service]
+User=n1motv
+ExecStart=/mnt/ssd/pi-monitor/pi-monitor
+Restart=always
+RestartSec=5
+NoNewPrivileges=yes
+MemoryMax=64M
+
+[Install]
+WantedBy=multi-user.target
