@@ -5,6 +5,8 @@
 <title>Pi Widget</title>
 <link rel="stylesheet" href="style.css">
 <style>
+/* une animation infinie dans une fenetre transparente force Windows a recomposer tout le widget a chaque image (30 a 40 % d'un coeur) */
+*,*::before,*::after{animation:none!important}
 html,body{background:transparent!important;height:100%;overflow:hidden;display:block;padding:0}
 body{padding:8px}
 .w{position:relative;height:100%;border-radius:20px;border:1px solid var(--line2);-webkit-app-region:drag;user-select:none;

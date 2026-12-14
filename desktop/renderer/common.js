@@ -58,7 +58,8 @@ const pcol=(v,w)=>v>=w?'var(--warn)':'var(--acc)';
 
 /* ---------- nombres animes ---------- */
 function num(el,v,d=0){if(!el)return;if(v==null){el.textContent='--';return}
-  const from=+el.dataset.v||0;el.dataset.v=v;const t0=performance.now();
+  const from=+el.dataset.v||0;el.dataset.v=v;if(from===+v&&el.textContent!=='--'){el.textContent=(+v).toFixed(d);return} // valeur inchangee : pas d'animation (sinon 30 images pour rien toutes les 2 s)
+  const t0=performance.now();
   (function s(t){const k=Math.min(1,(t-t0)/500),e=1-Math.pow(1-k,3);el.textContent=(from+(v-from)*e).toFixed(d);if(k<1)requestAnimationFrame(s)})(t0)}
 
 const C=2*Math.PI*66,ARC=C*0.75;
